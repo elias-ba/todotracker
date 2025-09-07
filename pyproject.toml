@@ -1,0 +1,19 @@
+[project]
+name = "todotracker"                 # The installable package name (what shows up in pip)
+version = "0.1.0"                    # Bump on releases
+description = "Track TODOs from your codebase into GitHub issues"
+readme = "README.md"                 # Long description for package indexes
+requires-python = ">=3.11"           # Minimum Python version supported
+dependencies = [
+    "requests>=2.31",                # HTTP calls to GitHub API
+    "PyYAML>=6.0",                   # Parse `.todo-sync.yaml`
+]
+
+[project.optional-dependencies]
+ai = [
+    "openai>=1.0.0",                   # Optional: GPT summarizer
+    "anthropic>=0.30.0",               # Optional: Anthropic summarizer
+]
+
+[project.scripts]
+todotracker = "todo_sync.cli:main"     # Exposes a CLI command after install. Example: `todotracker scan`
